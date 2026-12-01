@@ -98,6 +98,7 @@ stick picks a tire, hold A repairs, B closes. The game binds every pad button, h
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 0.8.1 | 2026-11-30 | Multiplayer: joining players were kicked ~10 s after spawning since the 2026-11-30 game update. The network hook passed only the game's message types 1 and 2 to the game and dropped the new room-code message (3); it now passes everything except other mods' tags. |
 | 0.8.0 | 2026-11-20 | Tire HUD in a screen corner: pressure, surface, and each tire's health and traction, in the game's HUD style (`ShowHud`, `HudCorner`, `HudScale`, `HudOffsetX/Y`). 0.7.0 multiplayer confirmed working by the user (two players). |
 | 0.7.0 | 2026-11-20 | Multiplayer: the host runs every car's physics, so each player's pressure and flats now reach their car through the host (needs the mod on the host; `Multiplayer` setting). Loose-ground drag also works per wheel (`groundResistance`), used whenever the shared ground types can't be changed; `WheelDragAlways` tests it in single player. Grip log adds the ground resistance per wheel. |
 | 0.6.1 | 2026-11-19 | Grip logging (every 3 s below full pressure) is off by default (`LogGripSamples`; switch on in the hub tab for tuning). Confirmed in game: ground detection, grip above ×1, and loose-ground drag all work (single player). |
