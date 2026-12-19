@@ -78,6 +78,23 @@ namespace TireDamage
         }
 
         /// <summary>Comma-separated keywords → trimmed, non-empty list.</summary>
+        /// <summary>Default spare-wheel keywords before 0.8.2 (RoofSpare, the roof-mounted spare, was missed).</summary>
+        public const string OldSpareKeywords = "sparewheel";
+
+        /// <summary>Default spare-wheel keywords.</summary>
+        public const string SpareKeywords = "sparewheel,roofspare";
+
+        /// <summary>
+        /// The keywords to store instead of a saved value, or null to keep it: a value that is still
+        /// the old default (any case or spacing) becomes the new default; a custom list is kept.
+        /// </summary>
+        public static string UpgradeSpareKeywords(string saved)
+        {
+            var words = ParseKeywords(saved);
+            return words.Count == 1 && string.Equals(words[0], OldSpareKeywords, StringComparison.OrdinalIgnoreCase)
+                ? SpareKeywords : null;
+        }
+
         public static List<string> ParseKeywords(string csv)
         {
             var list = new List<string>();

@@ -137,5 +137,35 @@ namespace TireDamage.Tests
         {
             Assert.Equal(expected, FieldRepair.Describe((TireState)state, health));
         }
+
+        [Theory]
+        [InlineData("sparewheel")]
+        [InlineData(" SpareWheel ")]
+        [InlineData("sparewheel,")]
+        public void UpgradeSpareKeywords_OldDefault_NewDefault(string saved)
+        {
+            Assert.Equal(FieldRepair.SpareKeywords, FieldRepair.UpgradeSpareKeywords(saved));
+        }
+
+        [Theory]
+        [InlineData("sparewheel,roofspare")]
+        [InlineData("sparewheel,spare")]
+        [InlineData("spare")]
+        [InlineData("")]
+        [InlineData(null)]
+        public void UpgradeSpareKeywords_CustomOrCurrent_Kept(string saved)
+        {
+            Assert.Null(FieldRepair.UpgradeSpareKeywords(saved));
+        }
+
+        [Fact]
+        public void CountParts_NewDefault_CountsRoofSpareNotWreath()
+        {
+            var parts = new[] { "RoofSpare", "Sparewheel_Rear", "Sparewheel_Wreath", "AirHorns" };
+
+            int n = FieldRepair.CountParts(parts, FieldRepair.ParseKeywords(FieldRepair.SpareKeywords), Wreath);
+
+            Assert.Equal(2, n);
+        }
     }
 }
