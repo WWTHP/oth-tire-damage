@@ -31,6 +31,7 @@ namespace TireDamage
         internal static MelonPreferences_Entry<float> PatchSeconds;
         internal static MelonPreferences_Entry<float> SpareSeconds;
         internal static MelonPreferences_Entry<string> SpareKeywords;
+        private static bool _upgradedSpareKeywords;
         internal static MelonPreferences_Entry<string> SpareExclude;
         internal static MelonPreferences_Entry<string> ToolKeywords;
         internal static MelonPreferences_Entry<int> MaxSpares;
@@ -93,8 +94,13 @@ namespace TireDamage
             PatchHealth = Float("PatchHealth", 0.5f, 0.05f, 1f, "Patched health", "Health of a tire patched with the tool kit.");
             PatchSeconds = Float("PatchSeconds", 6f, 0.5f, 60f, "Patch time (s)", "How long to hold the repair key to patch a tire.");
             SpareSeconds = Float("SpareSeconds", 10f, 0.5f, 60f, "Spare change time (s)", "How long to hold the repair key to fit a spare.");
-            SpareKeywords = Cat.CreateEntry("SpareKeywords", "sparewheel", "Spare wheel parts",
+            SpareKeywords = Cat.CreateEntry("SpareKeywords", FieldRepair.SpareKeywords, "Spare wheel parts",
                 "Mounted parts whose name contains one of these words are spare wheels (one tire each).");
+            if (FieldRepair.UpgradeSpareKeywords(SpareKeywords.Value) is string upgraded)
+            {
+                SpareKeywords.Value = upgraded; // saved by the next Save(); the scan reads the value directly
+                _upgradedSpareKeywords = true;
+            }
             SpareExclude = Cat.CreateEntry("SpareExclude", "wreath", "Not spare wheels",
                 "Parts containing one of these words never count as spares (decorations).");
             ToolKeywords = Cat.CreateEntry("ToolKeywords", "pipewrench,hiliftjack", "Tool kit parts",
@@ -141,6 +147,11 @@ namespace TireDamage
                 "(the host runs every car's physics). Needs the mod on the host.");
             WheelDragAlways = Cat.CreateEntry("WheelDragAlways", false, "Per-wheel drag in single player (test)",
                 "Use the per-wheel ground drag (as in multiplayer) instead of changing the ground types, to test it alone.");
+            if (_upgradedSpareKeywords)
+            {
+                Save();
+                Mod.Log.Msg($"Spare wheel parts setting updated to '{SpareKeywords.Value}' (the roof-mounted spare counts now).");
+            }
         }
 
         private static MelonPreferences_Entry<float> Float(string id, float def, float min, float max, string name, string desc) =>
